@@ -1,0 +1,108 @@
+{
+  "total": 480,
+  "offset": 0,
+  "limit": 10,
+  "text": "frontend developer",
+  "language": "en",
+  "type": [
+    "occupation"
+  ],
+  "isInScheme": null,
+  "facet": null,
+  "_links": {
+    "self": {
+      "href": "https://ec.europa.eu/esco/api/search?text=frontend%20developer&type=occupation&limit=10&offset=0&full=false&viewObsolete=false&language=en"
+    },
+    "next": {
+      "href": "https://ec.europa.eu/esco/api/search?text=frontend%20developer&type=occupation&limit=10&offset=1&full=false&viewObsolete=false&language=en"
+    }
+  },
+  "_embedded": {
+    "results": [
+      {
+        "className": "Occupation",
+        "classId": "http://data.europa.eu/esco/model#Occupation",
+        "uri": "http://data.europa.eu/esco/occupation/b9711647-463f-4991-a858-d5de66ff2f83",
+        "searchHit": "land developer",
+        "title": "property developer",
+        "preferredLabel": {
+          "fr": "directeur de développement immobilier/directrice de développement immobilier",
+          "en": "property developer"
+        },
+        "code": "1323.1.2",
+        "isInScheme": [
+          "http://data.europa.eu/esco/concept-scheme/member-occupations",
+          "http://data.europa.eu/esco/concept-scheme/occupations"
+        ],
+        "broaderOccupation": [
+          "http://data.europa.eu/esco/occupation/faed05c0-c1d1-4e34-b575-0dea96459e56"
+        ],
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/b9711647-463f-4991-a858-d5de66ff2f83&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/b9711647-463f-4991-a858-d5de66ff2f83",
+            "title": "property developer"
+          }
+        }
+      },
+      {
+        "className": "Occupation",
+        "classId": "http://data.europa.eu/esco/model#Occupation",
+        "uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+        "searchHit": "UI developer",
+        "title": "user interface developer",
+        "preferredLabel": {
+          "fr": "développeur d’interface utilisateur/développeuse d’interface utilisatrice",
+          "en": "user interface developer"
+        },
+        "isTopConceptInScheme": [
+          "http://data.europa.eu/esco/concept-scheme/member-occupations"
+        ],
+        "code": "2512.5",
+        "isInScheme": [
+          "http://data.europa.eu/esco/concept-scheme/member-occupations",
+          "http://data.europa.eu/esco/concept-scheme/occupations"
+        ],
+        "broaderIscoGroup": [
+          "http://data.europa.eu/esco/isco/C2512"
+        ],
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/866c7813-2c03-47d7-9bdc-192cfbace57c",
+            "title": "user interface developer"
+          }
+        }
+      },
+      {
+        "className": "Occupation",
+        "classId": "http://data.europa.eu/esco/model#Occupation",
+        "uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+        "searchHit": "web developers",
+        "title": "web developer",
+        "preferredLabel": {
+          "fr": "développeur web/développeuse web",
+          "en": "web developer"
+        },
+        "isTopConceptInScheme": [
+          "http://data.europa.eu/esco/concept-scheme/member-occupations"
+        ],
+        "code": "2513.5",
+        "isInScheme": [
+          "http://data.europa.eu/esco/concept-scheme/member-occupations",
+          "http://data.europa.eu/esco/concept-scheme/occupations"
+        ],
+        "broaderIscoGroup": [
+          "http://data.europa.eu/esco/isco/C2513"
+        ],
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+            "title": "web developer"
+          }
+        }
+      }
+    ]
+  }
+}

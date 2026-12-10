@@ -1,0 +1,106 @@
+{
+  "total": 404,
+  "offset": 0,
+  "limit": 5,
+  "text": "frontend engineer",
+  "language": "en",
+  "type": [
+    "occupation"
+  ],
+  "isInScheme": null,
+  "facet": null,
+  "_links": {
+    "self": {
+      "href": "https://ec.europa.eu/esco/api/search?text=frontend%20engineer&type=occupation&limit=5&offset=0&full=false&viewObsolete=false&language=en"
+    },
+    "next": {
+      "href": "https://ec.europa.eu/esco/api/search?text=frontend%20engineer&type=occupation&limit=5&offset=1&full=false&viewObsolete=false&language=en"
+    }
+  },
+  "_embedded": {
+    "results": [
+      {
+        "className": "Occupation",
+        "classId": "http://data.europa.eu/esco/model#Occupation",
+        "uri": "http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc",
+        "searchHit": "instrument engineer",
+        "title": "instrumentation engineer",
+        "preferredLabel": {
+          "fr": "ingénieur instrumentation/ingénieure instrumentation",
+          "en": "instrumentation engineer"
+        },
+        "code": "2152.1.3",
+        "isInScheme": [
+          "http://data.europa.eu/esco/concept-scheme/member-occupations",
+          "http://data.europa.eu/esco/concept-scheme/occupations"
+        ],
+        "broaderOccupation": [
+          "http://data.europa.eu/esco/occupation/4d34a9ee-2653-4da0-bef7-f59294577224"
+        ],
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/e6800524-eec2-4c33-af0e-6f36d1d679bc",
+            "title": "instrumentation engineer"
+          }
+        }
+      },
+      {
+        "className": "Occupation",
+        "classId": "http://data.europa.eu/esco/model#Occupation",
+        "uri": "http://data.europa.eu/esco/occupation/2026adb2-62d7-4b92-9ccb-105abdebe37d",
+        "searchHit": "electromagnetic compatibility engineer",
+        "title": "electromagnetic engineer",
+        "preferredLabel": {
+          "fr": "ingénieur en électromagnétisme/ingénieure en électromagnétisme",
+          "en": "electromagnetic engineer"
+        },
+        "isTopConceptInScheme": [
+          "http://data.europa.eu/esco/concept-scheme/8ae4b9f3-507e-4057-a145-2f96f0132613"
+        ],
+        "code": "2151.1.2",
+        "isInScheme": [
+          "http://data.europa.eu/esco/concept-scheme/member-occupations",
+          "http://data.europa.eu/esco/concept-scheme/occupations",
+          "http://data.europa.eu/esco/concept-scheme/8ae4b9f3-507e-4057-a145-2f96f0132613"
+        ],
+        "broaderOccupation": [
+          "http://data.europa.eu/esco/occupation/86ca306c-ab99-420a-9e2a-aa73c5c4de22"
+        ],
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/2026adb2-62d7-4b92-9ccb-105abdebe37d&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/2026adb2-62d7-4b92-9ccb-105abdebe37d",
+            "title": "electromagnetic engineer"
+          }
+        }
+      },
+      {
+        "className": "Occupation",
+        "classId": "http://data.europa.eu/esco/model#Occupation",
+        "uri": "http://data.europa.eu/esco/occupation/aad7819e-d62e-41de-a594-9f2be186a6c2",
+        "searchHit": "transportation engineering expert",
+        "title": "transport engineer",
+        "preferredLabel": {
+          "fr": "ingénieur infrastructures de transport/ingénieure infrastructures de transport",
+          "en": "transport engineer"
+        },
+        "code": "2142.1.9",
+        "isInScheme": [
+          "http://data.europa.eu/esco/concept-scheme/member-occupations",
+          "http://data.europa.eu/esco/concept-scheme/occupations"
+        ],
+        "broaderOccupation": [
+          "http://data.europa.eu/esco/occupation/d7d986e1-7333-431b-9719-0c5c6939e360"
+        ],
+        "_links": {
+          "self": {
+            "href": "https://ec.europa.eu/esco/api/resource/occupation?uri=http://data.europa.eu/esco/occupation/aad7819e-d62e-41de-a594-9f2be186a6c2&language=en",
+            "uri": "http://data.europa.eu/esco/occupation/aad7819e-d62e-41de-a594-9f2be186a6c2",
+            "title": "transport engineer"
+          }
+        }
+      }
+    ]
+  }
+}
