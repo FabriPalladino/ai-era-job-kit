@@ -155,7 +155,7 @@ class Esco:
         ESCO's own ranking is loose ("frontend developer" puts property developer first,
         through "land developer"), so only named matches are kept, best first. Use match()
         to pick the one occupation to score against: it refuses instead of guessing.
-        An alternative label with an abbreviation counts only when it is clear (_clear).
+        An alternative label with an abbreviation counts unless it has two meanings (_clear).
         """
         return self._rank(query)[0][:limit]
 
@@ -239,17 +239,15 @@ class Esco:
 
     @staticmethod
     def _clear(label: str, title: str, titles: list[str]) -> bool:
-        """An abbreviated label is a name only if its own title spells the abbreviation
-        out and no other result's title does.
+        """An abbreviated label is a name unless another result's title spells it out.
 
-        "UI developer" of user interface developer counts. "AI engineer" of animal
-        artificial insemination technician does not when artificial intelligence engineer
-        is also in the results: "AI" means two jobs there, so refuse rather than pick one.
+        "C&I engineer" of instrumentation engineer counts: no other result spells C&I.
+        "AI engineer" of animal artificial insemination technician does not when
+        artificial intelligence engineer is also in the results: "AI" means two jobs
+        there, so refuse rather than pick one. The label's own title need not spell it.
         """
         for abbr in _abbreviations(label):
-            if not _spells(abbr, title):
-                return False
-            if sum(_spells(abbr, t) for t in titles) > 1:
+            if sum(_spells(abbr, t) for t in titles) - _spells(abbr, title) > 0:
                 return False
         return True
 

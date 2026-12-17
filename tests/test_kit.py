@@ -80,7 +80,7 @@ class TestEsco(unittest.TestCase):
         self.assertEqual(self._search("frontend engineer", "search-frontend-engineer"), [])
 
     def test_search_keeps_punctuation_that_changes_the_role(self):
-        # The title spells C&I out, so the abbreviation rule allows the label and only the
+        # No other result spells C&I, so the abbreviation rule allows the label and only the
         # punctuation rule tells "C&I engineer" from "CI engineer"
         data = {"total": 1, "_embedded": {"results": [
             self._occ("control and instrumentation engineer", ["C&I engineer"], 1)]}}
@@ -88,11 +88,24 @@ class TestEsco(unittest.TestCase):
             self.assertEqual(len(esco.Esco().search("C&I engineer")), 1)
             self.assertEqual(esco.Esco().search("CI engineer"), [])
 
-    def test_abbreviation_counts_when_its_title_spells_it_out(self):
+    def test_abbreviation_counts_when_it_has_one_meaning(self):
         hits = self._search("UI developer", "search-frontend-developer")
         self.assertEqual([h["code"] for h in hits], [self.UI_DEV])
-        # "C&I engineer": the title "instrumentation engineer" does not spell C&I, so no guess
-        self.assertEqual(self._search("C&I engineer", "search-frontend-engineer"), [])
+        # "C&I engineer" is a label of instrumentation engineer, whose title does not spell
+        # C&I. No other result spells it either, so the label still names the occupation.
+        hits = self._search("C&I engineer", "search-frontend-engineer")
+        self.assertEqual([h["title"] for h in hits], ["instrumentation engineer"])
+
+    def test_abbreviation_need_not_be_spelled_by_its_own_title(self):
+        # Live (ESCO v1.2.1), "QA engineer" is a label of quality engineer, whose title does
+        # not spell QA. No other result's title spells it, so it names quality engineer.
+        data = {"total": 3, "_embedded": {"results": [
+            self._occ("quality engineer", ["QA engineer", "quality assurance engineer"], 1),
+            self._occ("electronic equipment inspector", ["electronic equipment QA inspector"], 2),
+            self._occ("electrical equipment inspector", ["electrical QA inspector"], 3),
+        ]}}
+        with mock.patch.object(esco, "fetch_json", return_value=data):
+            self.assertEqual(esco.Esco().match("QA engineer")["title"], "quality engineer")
 
     def test_ambiguous_abbreviation_is_refused(self):
         # Live, "AI engineer" is a label of animal artificial insemination technician only,
